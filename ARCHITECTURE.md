@@ -28,7 +28,7 @@ per rank, in parallel                                pipeline.rs
     |  arrival order, utilization
     v
 <out>/report/             HTML page + .pgdata
-<out>/structured_report/  Markdown + CSV
+<out>/structured_report/  Markdown + JSON
 ```
 
 ## Input
@@ -63,8 +63,8 @@ FSDP runs, the other the forward/backward TP all-gathers and reduce-scatters).
 
 ## Breakdown tab
 
-One row per rank (`breakdown.parquet`, `breakdown.csv`), from one pass over
-the rank's GPU events:
+One row per rank (`breakdown.parquet`, which the report embeds as CSV text),
+from one pass over the rank's GPU events:
 
 - `comm_total`, `comp_total`: summed durations of comm and compute kernels;
   kernels on different streams contribute separately, without accounting for overlap time.
@@ -116,7 +116,7 @@ appears in a group's timeline only if it carries the process-group metadata.
     metadata.json                capture info and run environment
     _meta/                       run config and status
     traces/                      repaired traces, with --write-repaired-traces
-  report/<stem>.html             the page; <stem> starts with comms_viz_<run-id>
+  report/<stem>.html             the page; <stem> starts with comms_viz-<run-id>
   report/<stem>.pgdata           the per-group tables, fetched by the page on demand
   structured_report/<stem>/
     README.md                    the summary, for people and LLM agents

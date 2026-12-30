@@ -61,8 +61,9 @@ struct Args {
     #[arg(long, value_name = "DIR")]
     report: Option<PathBuf>,
 
-    /// Directory in which to write a structured report: the HTML
-    /// report's data and derived tables as Markdown and CSV
+    /// Directory in which to write the structured report, a summary of the
+    /// run as `<stem>/README.md` plus the same content in
+    /// `<stem>/summary.json`, where `<stem>` is the HTML report's file stem
     /// [default: <out>/structured_report].
     #[arg(long, value_name = "DIR")]
     structured_report: Option<PathBuf>,
