@@ -389,7 +389,7 @@ fn page_stem(data: &RunData) -> String {
 pub struct Targets<'a> {
     /// HTML report directory.
     pub report: Option<&'a Path>,
-    /// Structured report directory (Markdown, CSV and JSON).
+    /// Structured report directory (`<stem>/README.md` and `<stem>/summary.json`).
     pub structured: Option<&'a Path>,
 }
 
